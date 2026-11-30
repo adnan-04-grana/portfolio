@@ -1,482 +1,235 @@
-/* ==========================================================================
-   Adnan Feroz Ahmed - Portfolio
-   Mobile-first, no JavaScript. Works on phones, tablets and desktops.
-   ========================================================================== */
-
-:root {
-  --navy: #0f2742;
-  --navy-soft: #1d3a5c;
-  --accent: #0b6bcb;
-  --accent-dark: #0952a0;
-  --text: #1c2733;
-  --muted: #5a6877;
-  --bg: #ffffff;
-  --bg-alt: #f4f6f9;
-  --line: #dde3ea;
-  --radius: 10px;
-  --font: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
-}
-
-*,
-*::before,
-*::after {
-  box-sizing: border-box;
-}
-
-html {
-  scroll-behavior: smooth;
-  scroll-padding-top: 72px;
-  -webkit-text-size-adjust: 100%;
-}
-
-body {
-  margin: 0;
-  font-family: var(--font);
-  font-size: 1rem;
-  line-height: 1.65;
-  color: var(--text);
-  background: var(--bg);
-  -webkit-font-smoothing: antialiased;
-}
-
-img { max-width: 100%; height: auto; }
-
-a { color: var(--accent); }
-a:hover { color: var(--accent-dark); }
-
-:focus-visible {
-  outline: 3px solid var(--accent);
-  outline-offset: 2px;
-  border-radius: 3px;
-}
-
-h1, h2, h3 {
-  margin: 0;
-  line-height: 1.2;
-  color: var(--navy);
-  text-wrap: balance;
-}
-
-p { margin: 0; }
-ul { margin: 0; padding: 0; }
-
-.container {
-  width: 100%;
-  max-width: 1040px;
-  margin: 0 auto;
-  padding-left: max(20px, env(safe-area-inset-left));
-  padding-right: max(20px, env(safe-area-inset-right));
-}
-
-/* ---------- Header ---------- */
-
-.site-header {
-  position: sticky;
-  top: 0;
-  z-index: 50;
-  background: rgba(255, 255, 255, 0.96);
-  border-bottom: 1px solid var(--line);
-  padding-top: env(safe-area-inset-top);
-}
-
-.header-inner {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: space-between;
-  gap: 4px 24px;
-  padding-top: 12px;
-  padding-bottom: 12px;
-}
-
-.brand {
-  font-weight: 700;
-  font-size: 1.05rem;
-  color: var(--navy);
-  text-decoration: none;
-}
-
-.nav {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 2px 18px;
-}
-
-.nav a {
-  color: var(--muted);
-  font-size: 0.92rem;
-  font-weight: 500;
-  text-decoration: none;
-  padding: 6px 0;
-  border-bottom: 2px solid transparent;
-}
-
-.nav a:hover {
-  color: var(--navy);
-  border-bottom-color: var(--accent);
-}
-
-/* ---------- Hero ---------- */
-
-.hero {
-  background: var(--navy);
-  color: #fff;
-  padding: 64px 0 56px;
-}
-
-.hero h1 {
-  color: #fff;
-  font-size: clamp(2.3rem, 8vw, 3.8rem);
-  font-weight: 700;
-  letter-spacing: -0.02em;
-  margin-top: 12px;
-}
-
-.eyebrow {
-  display: inline-block;
-  font-size: 0.8rem;
-  font-weight: 600;
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
-  color: #9ec9f5;
-}
-
-.role {
-  margin-top: 12px;
-  font-size: clamp(1.1rem, 3.4vw, 1.4rem);
-  font-weight: 500;
-  color: #cfe3f8;
-}
-
-.hero .lead {
-  max-width: 60ch;
-  margin-top: 20px;
-  color: #dbe6f2;
-  font-size: 1.05rem;
-}
-
-.actions {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 12px;
-  margin-top: 28px;
-}
-
-.btn {
-  display: inline-block;
-  padding: 12px 22px;
-  border-radius: 8px;
-  font-weight: 600;
-  font-size: 0.95rem;
-  text-decoration: none;
-  border: 2px solid transparent;
-}
-
-.btn-primary {
-  background: #fff;
-  color: var(--navy);
-}
-
-.btn-primary:hover {
-  background: #e6f0fb;
-  color: var(--navy);
-}
-
-.btn-secondary {
-  background: transparent;
-  color: #fff;
-  border-color: rgba(255, 255, 255, 0.5);
-}
-
-.btn-secondary:hover {
-  background: rgba(255, 255, 255, 0.1);
-  color: #fff;
-  border-color: #fff;
-}
-
-.facts {
-  display: grid;
-  grid-template-columns: 1fr;
-  gap: 20px;
-  margin: 44px 0 0;
-  padding-top: 28px;
-  border-top: 1px solid rgba(255, 255, 255, 0.2);
-}
-
-.facts dt {
-  font-size: 0.75rem;
-  font-weight: 600;
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
-  color: #9ec9f5;
-}
-
-.facts dd {
-  margin: 4px 0 0;
-  color: #fff;
-  font-size: 0.97rem;
-}
-
-/* ---------- Sections ---------- */
-
-.section {
-  padding: 56px 0;
-}
-
-.section.alt {
-  background: var(--bg-alt);
-}
-
-.section h2 {
-  font-size: clamp(1.6rem, 4.5vw, 2rem);
-  letter-spacing: -0.01em;
-  margin-bottom: 24px;
-  padding-bottom: 12px;
-  border-bottom: 3px solid var(--accent);
-  display: inline-block;
-}
-
-.prose {
-  max-width: 68ch;
-  display: grid;
-  gap: 16px;
-  color: var(--muted);
-}
-
-.prose p:first-child {
-  color: var(--text);
-  font-size: 1.08rem;
-}
-
-.meta {
-  font-size: 0.85rem;
-  font-weight: 500;
-  color: var(--muted);
-}
-
-.org {
-  color: var(--accent);
-  font-weight: 600;
-}
-
-/* ---------- Cards ---------- */
-
-.card {
-  background: var(--bg);
-  border: 1px solid var(--line);
-  border-radius: var(--radius);
-  padding: 24px;
-}
-
-.card h3 { font-size: 1.15rem; }
-
-.card > p { margin-top: 10px; color: var(--muted); }
-
-.card-head {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: space-between;
-  align-items: baseline;
-  gap: 6px 24px;
-  margin-bottom: 12px;
-}
-
-.card-head h3 { font-size: 1.3rem; }
-
-.grid {
-  display: grid;
-  grid-template-columns: 1fr;
-  gap: 16px;
-}
-
-/* ---------- Lists ---------- */
-
-.list {
-  list-style: none;
-  display: grid;
-  gap: 10px;
-  margin-top: 16px;
-}
-
-.list li {
-  position: relative;
-  padding-left: 22px;
-}
-
-.list li::before {
-  content: "";
-  position: absolute;
-  left: 0;
-  top: 0.7em;
-  width: 10px;
-  height: 2px;
-  background: var(--accent);
-}
-
-.sub {
-  font-size: 1.02rem;
-}
-
-/* ---------- Education ---------- */
-
-.timeline {
-  border-left: 2px solid var(--line);
-  margin-left: 4px;
-  display: grid;
-  gap: 28px;
-}
-
-.timeline-item {
-  position: relative;
-  padding-left: 24px;
-}
-
-.timeline-item::before {
-  content: "";
-  position: absolute;
-  left: -7px;
-  top: 6px;
-  width: 12px;
-  height: 12px;
-  border-radius: 50%;
-  background: var(--accent);
-  border: 2px solid var(--bg);
-}
-
-.timeline-item h3 {
-  font-size: 1.1rem;
-  margin-top: 2px;
-}
-
-.two-col,
-.three-col {
-  display: grid;
-  grid-template-columns: 1fr;
-  gap: 28px;
-  margin-top: 44px;
-}
-
-.alt .three-col { margin-top: 0; }
-
-/* ---------- Skills ---------- */
-
-.chips {
-  list-style: none;
-  display: flex;
-  flex-wrap: wrap;
-  gap: 8px;
-  margin-top: 14px;
-}
-
-.chips li {
-  background: var(--bg);
-  border: 1px solid var(--line);
-  border-radius: 999px;
-  padding: 6px 14px;
-  font-size: 0.9rem;
-  font-weight: 500;
-  color: var(--navy);
-}
-
-/* ---------- Contact ---------- */
-
-.contact {
-  background: var(--navy);
-  color: #fff;
-}
-
-.contact h2 {
-  color: #fff;
-  border-bottom-color: #9ec9f5;
-}
-
-.contact .lead {
-  max-width: 60ch;
-  color: #dbe6f2;
-}
-
-.contact-list {
-  list-style: none;
-  margin-top: 28px;
-  max-width: 640px;
-  border-top: 1px solid rgba(255, 255, 255, 0.2);
-}
-
-.contact-list li {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: space-between;
-  gap: 4px 24px;
-  padding: 16px 0;
-  border-bottom: 1px solid rgba(255, 255, 255, 0.2);
-}
-
-.contact-list span {
-  font-size: 0.8rem;
-  font-weight: 600;
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
-  color: #9ec9f5;
-}
-
-.contact-list a {
-  color: #fff;
-  overflow-wrap: anywhere;
-}
-
-.contact-list a:hover { color: #cfe3f8; }
-
-/* ---------- Footer ---------- */
-
-.site-footer {
-  background: #0a1b2f;
-  color: #a9b8c9;
-  font-size: 0.88rem;
-  padding: 20px 0;
-  padding-bottom: max(20px, env(safe-area-inset-bottom));
-}
-
-.footer-inner {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: space-between;
-  gap: 8px 24px;
-}
-
-.site-footer a { color: #cfe3f8; }
-
-/* ---------- Tablet and up ---------- */
-
-@media (min-width: 640px) {
-  .hero { padding: 88px 0 72px; }
-  .section { padding: 72px 0; }
-  .facts { grid-template-columns: repeat(3, 1fr); gap: 28px; }
-  .grid { grid-template-columns: repeat(2, 1fr); }
-  .two-col { grid-template-columns: repeat(2, 1fr); }
-  .three-col { grid-template-columns: repeat(3, 1fr); }
-  .card { padding: 28px; }
-}
-
-@media (min-width: 960px) {
-  .grid { grid-template-columns: repeat(3, 1fr); }
-}
-
-/* ---------- Small phones ---------- */
-
-@media (max-width: 420px) {
-  .header-inner { justify-content: center; text-align: center; }
-  .nav { justify-content: center; }
-  .btn { width: 100%; text-align: center; }
-}
-
-/* ---------- Preferences ---------- */
-
-@media (prefers-reduced-motion: reduce) {
-  html { scroll-behavior: auto; }
-}
-
-@media print {
-  .site-header, .actions { display: none; }
-  .hero, .contact { background: none; color: #000; }
-  .hero h1, .contact h2, .role, .hero .lead, .facts dd, .contact .lead, .contact-list a { color: #000; }
-}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Adnan Feroz Ahmed | Flight Dispatcher &amp; Software Developer</title>
+  <meta name="description" content="Portfolio of Adnan Feroz Ahmed, a flight dispatcher and software developer with a Diploma in Business Information Technology from Strathmore University.">
+  <meta name="theme-color" content="#0f2742">
+  <meta property="og:title" content="Adnan Feroz Ahmed | Flight Dispatcher &amp; Software Developer">
+  <meta property="og:description" content="Flight operations experience combined with full-stack software development.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://adnan.co.ke">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="#top">Adnan Feroz Ahmed</a>
+      <nav class="nav" aria-label="Main">
+        <a href="#about">About</a>
+        <a href="#experience">Experience</a>
+        <a href="#education">Education</a>
+        <a href="#skills">Skills</a>
+        <a href="#services">Services</a>
+        <a href="#contact">Contact</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="top">
+
+    <section class="hero">
+      <div class="container">
+        <p class="eyebrow">Open for opportunities</p>
+        <h1>Adnan Feroz Ahmed</h1>
+        <p class="role">Flight Dispatcher &amp; Software Developer</p>
+        <p class="lead">I combine real flight operations experience with full-stack development. I plan carefully, communicate clearly under pressure, and build software that fits the way people work.</p>
+        <div class="actions">
+          <a class="btn btn-primary" href="https://wa.me/254769159245?text=Hello%20Adnan%2C%20I%20found%20your%20portfolio%20and%20would%20like%20to%20connect." target="_blank" rel="noopener">Message on WhatsApp</a>
+          <a class="btn btn-secondary" href="mailto:adnangrana001@gmail.com">Send an email</a>
+        </div>
+
+        <dl class="facts">
+          <div>
+            <dt>Education</dt>
+            <dd>Diploma in Business Information Technology, Strathmore University (2026)</dd>
+          </div>
+          <div>
+            <dt>Aviation</dt>
+            <dd>Flight Operations Officer, 99's Flying School (2023)</dd>
+          </div>
+          <div>
+            <dt>Experience</dt>
+            <dd>Flight Dispatcher, I-Fly Air (Nov 2023 – Apr 2024)</dd>
+          </div>
+        </dl>
+      </div>
+    </section>
+
+    <section id="about" class="section">
+      <div class="container">
+        <h2>About</h2>
+        <div class="prose">
+          <p>I'm a software developer and Strathmore University graduate with a background in the aviation industry. I worked as a Flight Dispatcher at I-Fly Air, where accuracy, timing and clear communication were part of the job every day.</p>
+          <p>That experience shapes how I build software. I check the details, think through what could go wrong early, and keep the people who depend on the work informed. I understand both the technical requirements and the practical needs of the people who use what I make.</p>
+          <p>I'm looking for opportunities where I can contribute, keep learning, and grow as a full-stack developer.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="experience" class="section alt">
+      <div class="container">
+        <h2>Experience</h2>
+        <article class="card">
+          <div class="card-head">
+            <div>
+              <h3>Flight Dispatcher</h3>
+              <p class="org">I-Fly Air</p>
+            </div>
+            <p class="meta">November 2023 – April 2024 · 6 months</p>
+          </div>
+          <p>Coordinated and monitored flight operations, kept flights compliant with safety requirements, and managed communication between pilots, ground crews and air traffic control.</p>
+          <ul class="list">
+            <li>Monitored real-time flight operations and handled critical communications.</li>
+            <li>Worked with pilots and crew on flight planning and route optimisation.</li>
+            <li>Kept operations compliant with aviation regulations and safety protocols.</li>
+            <li>Managed emergency procedures and crisis situations.</li>
+            <li>Collaborated with maintenance and operations teams.</li>
+          </ul>
+        </article>
+      </div>
+    </section>
+
+    <section id="education" class="section">
+      <div class="container">
+        <h2>Education</h2>
+        <div class="timeline">
+          <article class="timeline-item">
+            <p class="meta">Graduated 2026</p>
+            <h3>Diploma in Business Information Technology (DBIT)</h3>
+            <p class="org">Strathmore University</p>
+          </article>
+          <article class="timeline-item">
+            <p class="meta">Graduated June 2023</p>
+            <h3>Flight Operations Officer</h3>
+            <p class="org">99's Flying School</p>
+          </article>
+          <article class="timeline-item">
+            <p class="meta">Graduated December 2022</p>
+            <h3>Kenya Certificate of Secondary Education (KCSE)</h3>
+            <p class="org">Uasin Gishu High School</p>
+          </article>
+        </div>
+
+        <div class="two-col">
+          <div>
+            <h3 class="sub">Software coursework</h3>
+            <ul class="list">
+              <li>Web development and design</li>
+              <li>Database management systems</li>
+              <li>Data structures and algorithms</li>
+              <li>Software engineering</li>
+            </ul>
+          </div>
+          <div>
+            <h3 class="sub">Aviation coursework</h3>
+            <ul class="list">
+              <li>Flight planning and route optimisation</li>
+              <li>Weather analysis and interpretation</li>
+              <li>Fuel calculations and load planning</li>
+              <li>Aviation regulations and operational safety</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="skills" class="section alt">
+      <div class="container">
+        <h2>Skills</h2>
+        <div class="three-col">
+          <div>
+            <h3 class="sub">Technical</h3>
+            <ul class="chips">
+              <li>React</li>
+              <li>Node.js</li>
+              <li>Python</li>
+              <li>JavaScript</li>
+              <li>HTML5 &amp; CSS3</li>
+              <li>PostgreSQL</li>
+              <li>Git</li>
+            </ul>
+          </div>
+          <div>
+            <h3 class="sub">Professional</h3>
+            <ul class="chips">
+              <li>Communication</li>
+              <li>Coordination</li>
+              <li>Problem solving</li>
+              <li>Crisis management</li>
+              <li>Teamwork</li>
+              <li>Time management</li>
+              <li>Attention to detail</li>
+            </ul>
+          </div>
+          <div>
+            <h3 class="sub">Additional</h3>
+            <ul class="chips">
+              <li>Full-stack development</li>
+              <li>Responsive design</li>
+              <li>REST APIs</li>
+              <li>Database design</li>
+              <li>UI/UX principles</li>
+              <li>Agile methodology</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="services" class="section">
+      <div class="container">
+        <h2>Services</h2>
+        <div class="grid">
+          <article class="card">
+            <h3>Web development</h3>
+            <p>Responsive websites and web apps built with React, Node.js and PostgreSQL.</p>
+          </article>
+          <article class="card">
+            <h3>Software development</h3>
+            <p>Custom software with clean REST APIs and well-designed databases.</p>
+          </article>
+          <article class="card">
+            <h3>System &amp; workflow solutions</h3>
+            <p>Tools that make a manual or scattered process faster and easier to follow.</p>
+          </article>
+          <article class="card">
+            <h3>Flight dispatch support</h3>
+            <p>Flight planning, route optimisation, weather review, and fuel and load calculations.</p>
+          </article>
+          <article class="card">
+            <h3>Air navigation</h3>
+            <p>Navigation and route support grounded in aviation regulations and operational safety.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="contact" class="section contact">
+      <div class="container">
+        <h2>Get in touch</h2>
+        <p class="lead">I'm happy to collaborate on projects, discuss opportunities, and connect with developers, mentors and aviation professionals.</p>
+        <ul class="contact-list">
+          <li><span>WhatsApp</span><a href="https://wa.me/254769159245?text=Hello%20Adnan%2C%20I%20found%20your%20portfolio%20and%20would%20like%20to%20connect." target="_blank" rel="noopener">+254 769 159 245</a></li>
+          <li><span>Email</span><a href="mailto:adnangrana001@gmail.com">adnangrana001@gmail.com</a></li>
+          <li><span>LinkedIn</span><a href="https://www.linkedin.com/in/adnan-feroz-b1a294246" target="_blank" rel="noopener">linkedin.com/in/adnan-feroz-b1a294246</a></li>
+        </ul>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p>&copy; 2026 Adnan Feroz Ahmed. All rights reserved.</p>
+      <p><a href="#top">Back to top</a></p>
+    </div>
+  </footer>
+
+</body>
+</html>
